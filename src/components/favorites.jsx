@@ -47,7 +47,7 @@ export function FavoritesMovies() {
             data.map((movie) => (
               <div
                 key={movie.id}
-                className="space-y-4 w-80 h-[430px] rounded-md px-10 py-4 border border-zinc-500 "
+                className="space-y-4 w-80 h-[430px] rounded-md px-10 py-4 border border-zinc-600 bg-neutral-700/60"
               >
                 <Link
                   to={`/details-movie/${movie.id}`}
