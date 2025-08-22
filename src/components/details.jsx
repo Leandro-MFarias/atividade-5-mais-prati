@@ -3,7 +3,7 @@ import { FaHeart } from "react-icons/fa";
 import { useParams } from "react-router";
 import { detailsMovie } from "../services/api";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useFavorites } from "../context/useFavorite";
 
 export function Details() {
@@ -25,10 +25,6 @@ export function Details() {
     setTimeout(() => setShowHeart(false), 1000);
     setFavorites((prev) => [...prev, movieId]);
   }
-
-  useEffect(() => {
-    localStorage.setItem("movies", JSON.stringify(favorites));
-  }, [favorites]);
 
   return (
     <div className="relative flex items-center justify-center sm:h-[94vh] text-zinc-300 pt-16 sm:pt-40 md:pt-0 md:pb-0">

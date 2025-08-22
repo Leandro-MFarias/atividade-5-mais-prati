@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useFavorites } from "../context/useFavorite";
 import { useQuery } from "@tanstack/react-query";
 import { detailsMovie } from "../services/api";
@@ -18,17 +17,6 @@ export function FavoritesMovies() {
     },
     enabled: favorites.length > 0,
   });
-
-  useEffect(() => {
-    const stored = localStorage.getItem("movies");
-    if (!stored) return;
-    const parsed = JSON.parse(stored);
-    setFavorites(parsed);
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem("movies", JSON.stringify(favorites));
-  }, [favorites]);
 
   function deleteMovie(movieId) {
     const newList = favorites.filter((movie) => movie !== movieId);
