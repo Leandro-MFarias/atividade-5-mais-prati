@@ -21,19 +21,13 @@ export function Home() {
   }, [page]);
 
   function nextPage() {
-    if (page === data.response.data.page.length) {
-      return;
-    } else {
-      setPage((prev) => prev + 1);
-    }
+    if (page === data.totalPage) return;
+    setPage((prev) => prev + 1);
   }
 
   function prevPage() {
-    if (page === 1) {
-      return;
-    } else {
-      setPage((prev) => prev - 1);
-    }
+    if (page === 1) return;
+    setPage((prev) => prev - 1);
   }
 
   const { data, isLoading } = useQuery(moviesOptions(page));
@@ -85,11 +79,10 @@ export function Home() {
               </button>
             )}
             <p className="text-lg font-bold bg-zinc-800 border border-zinc-800 hover:border-sky-600 py-1 px-3 rounded-md">
-              {data.response.data.page}
+              {data.page}
             </p>
             <button
               className="text-sky-600 font-bold text-lg cursor-pointer bg-zinc-800 border border-zinc-800 hover:border-sky-600 py-1 px-3 rounded-md"
-              value={data.response.data.page + 1}
               onClick={nextPage}
             >
               {page + 1}
